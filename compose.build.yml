@@ -1,0 +1,8 @@
+services:
+  wine-vnc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      provenance: false
+      sbom: false
+    image: wine-vnc:local

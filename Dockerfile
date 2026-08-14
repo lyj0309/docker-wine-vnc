@@ -34,6 +34,11 @@ RUN apt-get update \
 
 RUN mkdir -p /workspace
 
+# Optional generic launcher for an executable mounted at /apps.
+RUN mkdir -p /etc/services.d/wine-app \
+    && printf '%s\n' '#!/bin/sh' 'set -eu' 'if [ -z "${APP_EXE:-}" ]; then exit 0; fi' 'cd "${APP_WORKDIR:-/apps}"' 'exec wine "${APP_EXE}" ${APP_ARGS:-}' > /etc/services.d/wine-app/run \
+    && chmod +x /etc/services.d/wine-app/run
+
 # Flatten upgraded Ubuntu/Kasm files so the final image does not retain the
 # base image's superseded package files in separate layers.
 FROM scratch

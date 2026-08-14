@@ -1,11 +1,6 @@
 services:
   wine-vnc:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      provenance: false
-      sbom: false
-    image: wine-vnc:local
+    image: ghcr.io/lyj0309/docker-wine-vnc:latest
     container_name: wine-vnc
     shm_size: "2gb"
     security_opt:
@@ -18,9 +13,13 @@ services:
       CUSTOM_USER: "${CUSTOM_USER:-wine}"
       PASSWORD: "${KASMVNC_PASSWORD:-wine123456}"
       TITLE: "${TITLE:-Wine KasmVNC}"
-      AUTO_START_CMCLOUD: "0"
+      # Set APP_EXE to start a mounted Windows program automatically.
+      APP_EXE: "${APP_EXE:-}"
+      APP_ARGS: "${APP_ARGS:-}"
+      APP_WORKDIR: "${APP_WORKDIR:-/apps}"
     ports:
       - "127.0.0.1:${HTTP_PORT:-3080}:3000"
       - "127.0.0.1:${HTTPS_PORT:-3081}:3001"
     volumes:
       - ./config:/config
+      - ./apps:/apps:ro
